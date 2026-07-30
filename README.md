@@ -2,7 +2,7 @@
 
 A clean, offline-first **personal finance tracker** for iOS, built with SwiftUI, SwiftData, and Swift Charts. SpendWise lets you track income and expenses, categorize spending, manage accounts and budgets, and view reports — all fully offline.
 
-> **Status:** In active development, built in strict phases. Through **Phase 2**, the foundation (config, architecture skeleton, design system, navigation, DI, five-tab shell) and the **data layer** (domain models, SwiftData store, mappers, repositories, fake API + demo-data seeding) are complete and tested. Feature UI is implemented in subsequent phases.
+> **Status:** In active development, built in strict phases. Through **Phase 3**, the foundation, the **data layer** (SwiftData store, repositories, fake API + demo-data seeding), and the first two screens — a derived **Dashboard** and a searchable/filterable **Transactions** list — are complete and tested. Add/Edit and remaining features arrive in subsequent phases.
 
 ---
 
@@ -130,6 +130,7 @@ Tests use **Swift Testing** (`@Test`, `#expect`) with protocol-based fakes and a
 
 - [`docs/PHASE_1_SUMMARY.md`](docs/PHASE_1_SUMMARY.md) — Foundation phase walkthrough.
 - [`docs/PHASE_2_SUMMARY.md`](docs/PHASE_2_SUMMARY.md) — Data models, SwiftData, and demo data.
+- [`docs/PHASE_3_SUMMARY.md`](docs/PHASE_3_SUMMARY.md) — Dashboard and Transactions.
 
 Additional docs (`ARCHITECTURE.md`, `DATA_MODEL.md`, `TESTING.md`, learning notes, and CI) are finalized in later phases.
 
@@ -141,7 +142,7 @@ Additional docs (`ARCHITECTURE.md`, `DATA_MODEL.md`, `TESTING.md`, learning note
 |---|---|
 | 1 ✅ | Foundation — config, architecture skeleton, design system, navigation, DI, tab shell |
 | 2 ✅ | Data models, SwiftData store, fake API + demo data |
-| 3 | Dashboard + Transactions |
+| 3 ✅ | Dashboard + Transactions |
 | 4 | Add / Edit / Delete transaction flow |
 | 5 | Budgets, Categories, Accounts |
 | 6 | Reports, Recurring, Settings |

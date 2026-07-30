@@ -50,3 +50,12 @@ protocol BudgetRepository: Sendable {
     func update(_ budget: Budget) throws
     func delete(id: UUID) throws
 }
+
+protocol RecurringTransactionRepository: Sendable {
+    func observeAll() -> AsyncStream<[RecurringTransaction]>
+    func fetchAll() throws -> [RecurringTransaction]
+    func fetch(id: UUID) throws -> RecurringTransaction?
+    func add(_ recurring: RecurringTransaction) throws
+    func update(_ recurring: RecurringTransaction) throws
+    func delete(id: UUID) throws
+}

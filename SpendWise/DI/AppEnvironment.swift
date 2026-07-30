@@ -29,18 +29,22 @@ final class AppEnvironment {
     let accountRepository: any AccountRepository
     let transactionRepository: any TransactionRepository
     let budgetRepository: any BudgetRepository
+    let recurringRepository: any RecurringTransactionRepository
 
     let financeService: any FinanceService
+    let reminderScheduler: any RecurringReminderScheduling
     let seedDataUseCase: SeedDataUseCase
 
     init(
         settingsStore: SettingsStore,
         modelContainer: ModelContainer,
-        financeService: any FinanceService
+        financeService: any FinanceService,
+        reminderScheduler: any RecurringReminderScheduling
     ) {
         self.settingsStore = settingsStore
         self.modelContainer = modelContainer
         self.financeService = financeService
+        self.reminderScheduler = reminderScheduler
 
         // All repositories share the container's main context and a single
         // notifier so any write refreshes every observing stream.
@@ -51,13 +55,38 @@ final class AppEnvironment {
         let accountRepository = SwiftDataAccountRepository(context: context, notifier: notifier)
         let transactionRepository = SwiftDataTransactionRepository(context: context, notifier: notifier)
         let budgetRepository = SwiftDataBudgetRepository(context: context, notifier: notifier)
+        let recurringRepository = SwiftDataRecurringTransactionRepository(context: context, notifier: notifier)
 
         self.categoryRepository = categoryRepository
         self.accountRepository = accountRepository
         self.transactionRepository = transactionRepository
         self.budgetRepository = budgetRepository
+        self.recurringRepository = recurringRepository
 
         self.seedDataUseCase = SeedDataUseCase(
+            financeService: financeService,
+            categoryRepository: categoryRepository,
+            accountRepository: accountRepository,
+            transactionRepository: transactionRepository,
+            budgetRepository: budgetRepository
+        )
+    }
+
+    // MARK: - Data-management use cases (Settings)
+
+    func makeClearAllDataUseCase() -> ClearAllDataUseCase {
+        ClearAllDataUseCase(
+            categoryRepository: categoryRepository,
+            accountRepository: accountRepository,
+            transactionRepository: transactionRepository,
+            budgetRepository: budgetRepository,
+            recurringRepository: recurringRepository
+        )
+    }
+
+    func makeResetDemoDataUseCase() -> ResetDemoDataUseCase {
+        ResetDemoDataUseCase(
+            clearAll: makeClearAllDataUseCase(),
             financeService: financeService,
             categoryRepository: categoryRepository,
             accountRepository: accountRepository,
@@ -71,7 +100,8 @@ final class AppEnvironment {
         AppEnvironment(
             settingsStore: SettingsStore(),
             modelContainer: PersistenceController.makeContainer(),
-            financeService: FakeFinanceService()
+            financeService: FakeFinanceService(),
+            reminderScheduler: UserNotificationReminderScheduler()
         )
     }
 
@@ -81,7 +111,8 @@ final class AppEnvironment {
         return AppEnvironment(
             settingsStore: SettingsStore(defaults: defaults),
             modelContainer: PersistenceController.makeContainer(inMemory: true),
-            financeService: FakeFinanceService(latency: .zero)
+            financeService: FakeFinanceService(latency: .zero),
+            reminderScheduler: NoopReminderScheduler()
         )
     }
 }

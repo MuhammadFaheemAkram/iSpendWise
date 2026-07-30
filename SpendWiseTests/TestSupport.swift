@@ -20,6 +20,7 @@ struct TestStore {
     let accounts: SwiftDataAccountRepository
     let transactions: SwiftDataTransactionRepository
     let budgets: SwiftDataBudgetRepository
+    let recurring: SwiftDataRecurringTransactionRepository
 
     init() {
         container = PersistenceController.makeContainer(inMemory: true)
@@ -30,6 +31,7 @@ struct TestStore {
         accounts = SwiftDataAccountRepository(context: context, notifier: notifier)
         transactions = SwiftDataTransactionRepository(context: context, notifier: notifier)
         budgets = SwiftDataBudgetRepository(context: context, notifier: notifier)
+        recurring = SwiftDataRecurringTransactionRepository(context: context, notifier: notifier)
     }
 }
 

@@ -69,7 +69,7 @@ struct RootView: View {
         case .accounts:
             AccountsView()
         case .recurring:
-            PlaceholderView(title: "Recurring", systemImage: "arrow.triangle.2.circlepath")
+            RecurringView()
         }
     }
 }

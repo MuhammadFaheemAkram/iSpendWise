@@ -17,7 +17,8 @@ enum PersistenceController {
         CategoryEntity.self,
         AccountEntity.self,
         TransactionEntity.self,
-        BudgetEntity.self
+        BudgetEntity.self,
+        RecurringTransactionEntity.self
     ])
 
     static func makeContainer(inMemory: Bool = false) -> ModelContainer {

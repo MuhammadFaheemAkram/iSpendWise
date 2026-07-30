@@ -25,6 +25,12 @@ struct Money: Sendable, Equatable, Hashable {
     static func zero(currencyCode: String = "USD") -> Money {
         Money(amount: 0, currencyCode: currencyCode)
     }
+
+    /// Lossy `Double` view of the amount, for chart plotting only (never for
+    /// arithmetic — that stays on `Decimal`).
+    var doubleValue: Double {
+        (amount as NSDecimalNumber).doubleValue
+    }
 }
 
 extension Money {

@@ -107,3 +107,44 @@ final class BudgetEntity {
         self.currencyCode = currencyCode
     }
 }
+
+@Model
+final class RecurringTransactionEntity {
+    @Attribute(.unique) var id: UUID
+    var title: String
+    var amount: Decimal
+    var currencyCode: String
+    var typeRaw: String
+    var categoryId: UUID
+    var accountId: UUID
+    var frequencyRaw: String
+    var startDate: Date
+    var isEnabled: Bool
+    var note: String?
+
+    init(
+        id: UUID,
+        title: String,
+        amount: Decimal,
+        currencyCode: String,
+        typeRaw: String,
+        categoryId: UUID,
+        accountId: UUID,
+        frequencyRaw: String,
+        startDate: Date,
+        isEnabled: Bool,
+        note: String?
+    ) {
+        self.id = id
+        self.title = title
+        self.amount = amount
+        self.currencyCode = currencyCode
+        self.typeRaw = typeRaw
+        self.categoryId = categoryId
+        self.accountId = accountId
+        self.frequencyRaw = frequencyRaw
+        self.startDate = startDate
+        self.isEnabled = isEnabled
+        self.note = note
+    }
+}

@@ -39,11 +39,14 @@ enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
 ///
 /// Views never touch `UserDefaults` directly (per the architecture rules) —
 /// they read and mutate this store, which is injected through `AppEnvironment`.
-/// It is `@Observable` so SwiftUI re-renders when a preference changes.
+/// The properties are *stored* (not computed) so the `@Observable` macro tracks
+/// them and SwiftUI re-renders on change; each `didSet` persists to
+/// `UserDefaults`. Initial values are loaded once in `init` (where `didSet`
+/// does not fire).
 @Observable
 @MainActor
 final class SettingsStore {
-    private let defaults: UserDefaults
+    @ObservationIgnored private let defaults: UserDefaults
 
     private enum Keys {
         static let appearance = "settings.appearance"
@@ -52,34 +55,29 @@ final class SettingsStore {
         static let notificationsEnabled = "settings.notificationsEnabled"
     }
 
-    init(defaults: UserDefaults = .standard) {
-        self.defaults = defaults
-    }
-
     var appearance: AppearanceMode {
-        get {
-            AppearanceMode(rawValue: defaults.string(forKey: Keys.appearance) ?? "")
-                ?? .system
-        }
-        set { defaults.set(newValue.rawValue, forKey: Keys.appearance) }
+        didSet { defaults.set(appearance.rawValue, forKey: Keys.appearance) }
     }
 
     var currencyCode: String {
-        get { defaults.string(forKey: Keys.currencyCode) ?? "USD" }
-        set { defaults.set(newValue, forKey: Keys.currencyCode) }
+        didSet { defaults.set(currencyCode, forKey: Keys.currencyCode) }
     }
 
-    /// Day of the month that a budgeting period begins on (1–28).
+    /// Day of the month a budgeting period begins on (1–28).
     var monthStartDay: Int {
-        get {
-            let stored = defaults.integer(forKey: Keys.monthStartDay)
-            return stored == 0 ? 1 : stored
-        }
-        set { defaults.set(newValue, forKey: Keys.monthStartDay) }
+        didSet { defaults.set(monthStartDay, forKey: Keys.monthStartDay) }
     }
 
     var notificationsEnabled: Bool {
-        get { defaults.bool(forKey: Keys.notificationsEnabled) }
-        set { defaults.set(newValue, forKey: Keys.notificationsEnabled) }
+        didSet { defaults.set(notificationsEnabled, forKey: Keys.notificationsEnabled) }
+    }
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        self.appearance = AppearanceMode(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
+        self.currencyCode = defaults.string(forKey: Keys.currencyCode) ?? "USD"
+        let storedDay = defaults.integer(forKey: Keys.monthStartDay)
+        self.monthStartDay = storedDay == 0 ? 1 : storedDay
+        self.notificationsEnabled = defaults.bool(forKey: Keys.notificationsEnabled)
     }
 }

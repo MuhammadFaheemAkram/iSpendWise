@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct SpendWiseApp: App {
@@ -18,7 +19,12 @@ struct SpendWiseApp: App {
             RootView()
                 .environment(environment)
                 .environment(router)
+                .modelContainer(environment.modelContainer)
                 .preferredColorScheme(environment.settingsStore.appearance.colorScheme)
+                .task {
+                    // Seed demo data into SwiftData on first launch.
+                    try? await environment.seedDataUseCase.seedIfNeeded()
+                }
         }
     }
 }

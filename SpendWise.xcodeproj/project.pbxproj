@@ -8,6 +8,7 @@
 
 /* Begin PBXFileReference section */
 		52E8B926301B413F00809C9A /* SpendWise.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpendWise.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AAAA00000000000000000002 /* SpendWiseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SpendWiseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -16,10 +17,22 @@
 			path = SpendWise;
 			sourceTree = "<group>";
 		};
+		AAAA00000000000000000003 /* SpendWiseTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SpendWiseTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		52E8B923301B413F00809C9A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAA00000000000000000005 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +46,7 @@
 			isa = PBXGroup;
 			children = (
 				52E8B928301B413F00809C9A /* SpendWise */,
+				AAAA00000000000000000003 /* SpendWiseTests */,
 				52E8B927301B413F00809C9A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +55,7 @@
 			isa = PBXGroup;
 			children = (
 				52E8B926301B413F00809C9A /* SpendWise.app */,
+				AAAA00000000000000000002 /* SpendWiseTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,7 +85,48 @@
 			productReference = 52E8B926301B413F00809C9A /* SpendWise.app */;
 			productType = "com.apple.product-type.application";
 		};
+		AAAA00000000000000000001 /* SpendWiseTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AAAA00000000000000000007 /* Build configuration list for PBXNativeTarget "SpendWiseTests" */;
+			buildPhases = (
+				AAAA00000000000000000004 /* Sources */,
+				AAAA00000000000000000005 /* Frameworks */,
+				AAAA00000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AAAA0000000000000000000A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AAAA00000000000000000003 /* SpendWiseTests */,
+			);
+			name = SpendWiseTests;
+			packageProductDependencies = (
+			);
+			productName = SpendWiseTests;
+			productReference = AAAA00000000000000000002 /* SpendWiseTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
+
+/* Begin PBXContainerItemProxy section */
+		AAAA0000000000000000000B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 52E8B91E301B413F00809C9A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 52E8B925301B413F00809C9A;
+			remoteInfo = SpendWise;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		AAAA0000000000000000000A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 52E8B925301B413F00809C9A /* SpendWise */;
+			targetProxy = AAAA0000000000000000000B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXProject section */
 		52E8B91E301B413F00809C9A /* Project object */ = {
@@ -82,6 +138,10 @@
 				TargetAttributes = {
 					52E8B925301B413F00809C9A = {
 						CreatedOnToolsVersion = 26.6;
+					};
+					AAAA00000000000000000001 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = 52E8B925301B413F00809C9A;
 					};
 				};
 			};
@@ -100,6 +160,7 @@
 			projectRoot = "";
 			targets = (
 				52E8B925301B413F00809C9A /* SpendWise */,
+				AAAA00000000000000000001 /* SpendWiseTests */,
 			);
 		};
 /* End PBXProject section */
@@ -112,10 +173,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AAAA00000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		52E8B922301B413F00809C9A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAA00000000000000000004 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -306,6 +381,46 @@
 			};
 			name = Release;
 		};
+		AAAA00000000000000000008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = BitFuse.SpendWiseTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SpendWise.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SpendWise";
+			};
+			name = Debug;
+		};
+		AAAA00000000000000000009 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = BitFuse.SpendWiseTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SpendWise.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SpendWise";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -323,6 +438,15 @@
 			buildConfigurations = (
 				52E8B932301B414000809C9A /* Debug */,
 				52E8B933301B414000809C9A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AAAA00000000000000000007 /* Build configuration list for PBXNativeTarget "SpendWiseTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AAAA00000000000000000008 /* Debug */,
+				AAAA00000000000000000009 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

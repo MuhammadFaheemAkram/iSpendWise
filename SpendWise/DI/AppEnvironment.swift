@@ -6,35 +6,82 @@
 //
 
 import SwiftUI
+import SwiftData
 import Observation
 
 /// The single composition root for SpendWise.
 ///
-/// `AppEnvironment` is where concrete implementations are wired together and
-/// handed to the UI via SwiftUI's `@Environment`. It follows protocol-based
-/// constructor injection: features depend on abstractions, and this type
-/// decides which real (or fake) implementations satisfy them.
+/// `AppEnvironment` wires concrete implementations together and hands them to
+/// the UI via SwiftUI's `@Environment`. It follows protocol-based constructor
+/// injection: features depend on the domain protocols, and this type decides
+/// which real (or fake) implementations satisfy them.
 ///
-/// In Phase 1 it owns the `SettingsStore`. Later phases add repositories and
-/// use cases here (backed by SwiftData and the fake finance service) without
-/// changing how features reach for their dependencies.
+/// As of Phase 2 it owns the SwiftData `ModelContainer`, the four repositories
+/// (sharing one `ModelContext` and one `StoreNotifier`), the fake
+/// `FinanceService`, and the `SeedDataUseCase` used to populate demo data.
 @Observable
 @MainActor
 final class AppEnvironment {
     let settingsStore: SettingsStore
+    let modelContainer: ModelContainer
 
-    init(settingsStore: SettingsStore) {
+    let categoryRepository: any CategoryRepository
+    let accountRepository: any AccountRepository
+    let transactionRepository: any TransactionRepository
+    let budgetRepository: any BudgetRepository
+
+    let financeService: any FinanceService
+    let seedDataUseCase: SeedDataUseCase
+
+    init(
+        settingsStore: SettingsStore,
+        modelContainer: ModelContainer,
+        financeService: any FinanceService
+    ) {
         self.settingsStore = settingsStore
+        self.modelContainer = modelContainer
+        self.financeService = financeService
+
+        // All repositories share the container's main context and a single
+        // notifier so any write refreshes every observing stream.
+        let context = modelContainer.mainContext
+        let notifier = StoreNotifier()
+
+        let categoryRepository = SwiftDataCategoryRepository(context: context, notifier: notifier)
+        let accountRepository = SwiftDataAccountRepository(context: context, notifier: notifier)
+        let transactionRepository = SwiftDataTransactionRepository(context: context, notifier: notifier)
+        let budgetRepository = SwiftDataBudgetRepository(context: context, notifier: notifier)
+
+        self.categoryRepository = categoryRepository
+        self.accountRepository = accountRepository
+        self.transactionRepository = transactionRepository
+        self.budgetRepository = budgetRepository
+
+        self.seedDataUseCase = SeedDataUseCase(
+            financeService: financeService,
+            categoryRepository: categoryRepository,
+            accountRepository: accountRepository,
+            transactionRepository: transactionRepository,
+            budgetRepository: budgetRepository
+        )
     }
 
     /// The production composition used by the running app.
     static func live() -> AppEnvironment {
-        AppEnvironment(settingsStore: SettingsStore())
+        AppEnvironment(
+            settingsStore: SettingsStore(),
+            modelContainer: PersistenceController.makeContainer(),
+            financeService: FakeFinanceService()
+        )
     }
 
-    /// An isolated composition for previews and tests (in-memory defaults).
+    /// An isolated, in-memory composition for previews and tests.
     static func preview() -> AppEnvironment {
         let defaults = UserDefaults(suiteName: "preview.spendwise") ?? .standard
-        return AppEnvironment(settingsStore: SettingsStore(defaults: defaults))
+        return AppEnvironment(
+            settingsStore: SettingsStore(defaults: defaults),
+            modelContainer: PersistenceController.makeContainer(inMemory: true),
+            financeService: FakeFinanceService(latency: .zero)
+        )
     }
 }

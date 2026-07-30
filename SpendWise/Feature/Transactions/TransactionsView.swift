@@ -47,7 +47,7 @@ struct TransactionsView: View {
                     title: "No Transactions",
                     message: "Tap + to add your first income or expense.",
                     actionTitle: "Add Transaction",
-                    action: { router.push(.addTransaction) }
+                    action: { router.present(.addTransaction) }
                 )
             } else if state.isFilteredEmpty {
                 EmptyStateView(
@@ -77,7 +77,7 @@ struct TransactionsView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    router.push(.addTransaction)
+                    router.present(.addTransaction)
                 } label: {
                     Image(systemName: "plus")
                 }

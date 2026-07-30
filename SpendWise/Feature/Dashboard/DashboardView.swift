@@ -31,7 +31,7 @@ struct DashboardView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    router.push(.addTransaction)
+                    router.present(.addTransaction)
                 } label: {
                     Image(systemName: "plus")
                 }

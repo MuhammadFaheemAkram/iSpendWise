@@ -2,7 +2,7 @@
 
 A clean, offline-first **personal finance tracker** for iOS, built with SwiftUI, SwiftData, and Swift Charts. SpendWise lets you track income and expenses, categorize spending, manage accounts and budgets, and view reports — all fully offline.
 
-> **Status:** In active development, built in strict phases. Through **Phase 3**, the foundation, the **data layer** (SwiftData store, repositories, fake API + demo-data seeding), and the first two screens — a derived **Dashboard** and a searchable/filterable **Transactions** list — are complete and tested. Add/Edit and remaining features arrive in subsequent phases.
+> **Status:** In active development, built in strict phases. Through **Phase 4**, the foundation, the **data layer**, the derived **Dashboard**, the **Transactions** list, and the full **add / edit / delete** transaction flow (sheet form with validation + detail screen) are complete and tested. Budgets, Categories, Accounts, Reports, Recurring, and Settings arrive in subsequent phases.
 
 ---
 
@@ -131,6 +131,7 @@ Tests use **Swift Testing** (`@Test`, `#expect`) with protocol-based fakes and a
 - [`docs/PHASE_1_SUMMARY.md`](docs/PHASE_1_SUMMARY.md) — Foundation phase walkthrough.
 - [`docs/PHASE_2_SUMMARY.md`](docs/PHASE_2_SUMMARY.md) — Data models, SwiftData, and demo data.
 - [`docs/PHASE_3_SUMMARY.md`](docs/PHASE_3_SUMMARY.md) — Dashboard and Transactions.
+- [`docs/PHASE_4_SUMMARY.md`](docs/PHASE_4_SUMMARY.md) — Add / Edit / Delete transaction flow.
 
 Additional docs (`ARCHITECTURE.md`, `DATA_MODEL.md`, `TESTING.md`, learning notes, and CI) are finalized in later phases.
 
@@ -143,7 +144,7 @@ Additional docs (`ARCHITECTURE.md`, `DATA_MODEL.md`, `TESTING.md`, learning note
 | 1 ✅ | Foundation — config, architecture skeleton, design system, navigation, DI, tab shell |
 | 2 ✅ | Data models, SwiftData store, fake API + demo data |
 | 3 ✅ | Dashboard + Transactions |
-| 4 | Add / Edit / Delete transaction flow |
+| 4 ✅ | Add / Edit / Delete transaction flow |
 | 5 | Budgets, Categories, Accounts |
 | 6 | Reports, Recurring, Settings |
 | 7 | Documentation & CI |

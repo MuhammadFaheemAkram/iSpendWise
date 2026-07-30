@@ -25,6 +25,9 @@ final class Router {
     var reportsPath: [Route] = []
     var settingsPath: [Route] = []
 
+    /// The currently presented modal sheet, if any (add/edit transaction).
+    var presentedSheet: SheetRoute?
+
     /// Binding to the path for a given tab, used by each tab's `NavigationStack`.
     func path(for tab: Tab) -> Binding<[Route]> {
         switch tab {
@@ -50,6 +53,16 @@ final class Router {
         case .reports: reportsPath.append(route)
         case .settings: settingsPath.append(route)
         }
+    }
+
+    /// Presents a modal sheet (add or edit transaction).
+    func present(_ sheet: SheetRoute) {
+        presentedSheet = sheet
+    }
+
+    /// Dismisses the current modal sheet.
+    func dismissSheet() {
+        presentedSheet = nil
     }
 
     /// Pops back to the root of the currently selected tab.

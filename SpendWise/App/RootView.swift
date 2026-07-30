@@ -33,6 +33,14 @@ struct RootView: View {
                 .tag(tab)
             }
         }
+        .sheet(item: $router.presentedSheet) { sheet in
+            switch sheet {
+            case .addTransaction:
+                AddEditTransactionView(editingId: nil)
+            case .editTransaction(let id):
+                AddEditTransactionView(editingId: id)
+            }
+        }
     }
 
     /// The root screen shown for each tab.
@@ -52,12 +60,8 @@ struct RootView: View {
     @ViewBuilder
     private func destination(for route: Route) -> some View {
         switch route {
-        case .transactionDetail:
-            PlaceholderView(title: "Transaction Detail", systemImage: "doc.text")
-        case .addTransaction:
-            PlaceholderView(title: "Add Transaction", systemImage: "plus.circle")
-        case .editTransaction:
-            PlaceholderView(title: "Edit Transaction", systemImage: "pencil")
+        case .transactionDetail(let id):
+            TransactionDetailView(transactionId: id)
         case .budgetDetail:
             PlaceholderView(title: "Budget Detail", systemImage: "chart.pie")
         case .categories:

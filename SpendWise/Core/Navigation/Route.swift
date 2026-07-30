@@ -43,14 +43,27 @@ enum Tab: String, CaseIterable, Identifiable, Hashable {
 /// Using an enum (rather than stringly-typed routes) means the compiler
 /// verifies every destination and its associated data. Detail screens are
 /// always `Route` values — never tab roots — per the architecture rules.
-/// Screens referenced here are implemented in later phases; the cases exist
-/// now so the navigation plumbing is in place from the foundation.
+/// Some cases are implemented in later phases; they exist now so the
+/// navigation plumbing is in place from the foundation.
 enum Route: Hashable {
     case transactionDetail(UUID)
-    case addTransaction
-    case editTransaction(UUID)
     case budgetDetail(UUID)
     case categories
     case accounts
     case recurring
+}
+
+/// Modally presented destinations. Add and Edit are sheets (per the app's
+/// navigation design) rather than pushes, so they live here instead of in
+/// `Route`.
+enum SheetRoute: Identifiable, Hashable {
+    case addTransaction
+    case editTransaction(UUID)
+
+    var id: String {
+        switch self {
+        case .addTransaction: return "add-transaction"
+        case .editTransaction(let id): return "edit-transaction-\(id.uuidString)"
+        }
+    }
 }

@@ -65,9 +65,9 @@ struct RootView: View {
         case .budgetDetail:
             PlaceholderView(title: "Budget Detail", systemImage: "chart.pie")
         case .categories:
-            PlaceholderView(title: "Categories", systemImage: "tag")
+            CategoriesView()
         case .accounts:
-            PlaceholderView(title: "Accounts", systemImage: "creditcard")
+            AccountsView()
         case .recurring:
             PlaceholderView(title: "Recurring", systemImage: "arrow.triangle.2.circlepath")
         }

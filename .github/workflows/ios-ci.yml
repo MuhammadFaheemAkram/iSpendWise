@@ -1,0 +1,70 @@
+name: iOS CI
+
+# Builds and tests SpendWise on a macOS runner against an iOS Simulator.
+# The project uses the Swift 6.2 / Xcode 26 toolchain, so it requires a runner
+# image with a compatible Xcode. `macos-latest` tracks the newest available.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build & Test
+    runs-on: macos-latest
+    env:
+      PROJECT: SpendWise.xcodeproj
+      SCHEME: SpendWise
+      DESTINATION: 'platform=iOS Simulator,name=iPhone 16,OS=latest'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          xcrun simctl list devices available | grep -i iphone || true
+
+      - name: Build & Test
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -destination "$DESTINATION" \
+            -resultBundlePath TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee xcodebuild.log
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            TestResults.xcresult
+            xcodebuild.log
+          if-no-files-found: ignore
+
+  lint:
+    name: SwiftLint (optional)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run SwiftLint if configured
+        run: |
+          if [ -f .swiftlint.yml ]; then
+            brew install swiftlint
+            swiftlint --strict
+          else
+            echo "No .swiftlint.yml found — skipping lint."
+          fi

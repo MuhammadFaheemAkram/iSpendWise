@@ -2,19 +2,19 @@
 
 A clean, offline-first **personal finance tracker** for iOS, built with SwiftUI, SwiftData, and Swift Charts. SpendWise lets you track income and expenses, categorize spending, manage accounts and budgets, and view reports — all fully offline.
 
-> **Status:** Feature-complete, built in strict phases. Through **Phase 6**, all features are implemented and tested — Dashboard, Transactions (list + add/edit/delete), Budgets / Categories / Accounts, **Reports** (Swift Charts), **Recurring** transactions with reminders, and a functional **Settings** screen (appearance, currency, data controls). Phase 7 finalizes documentation and CI.
+> **Status:** Complete. Built in 7 strict phases, fully implemented and tested (66 passing tests). Every figure on screen is derived from a single SwiftData source of truth, and the app runs entirely offline.
 
 ---
 
-## Features (planned)
+## Features
 
 - 📊 **Dashboard** — monthly balance, income, expenses, and spending-by-category, all derived from stored transactions.
 - 💸 **Transactions** — add / edit / delete, search, filter, and sort; grouped by date.
-- 🗂️ **Categories & Accounts** — manage spending categories (icon + color) and cash / bank / wallet accounts.
+- 🗂️ **Categories & Accounts** — manage spending categories (icon + color) and cash / bank / wallet accounts, with derived balances.
 - 🎯 **Budgets** — per-category monthly budgets with progress and over-budget warnings.
-- 📈 **Reports** — income vs. expense, spending by category, and trends via **Swift Charts**.
-- 🔁 **Recurring transactions** — with optional background reminders.
-- ⚙️ **Settings** — appearance, currency, month start day, and demo-data controls.
+- 📈 **Reports** — income vs. expense, spending by category, and net trend via **Swift Charts**, plus a shareable summary.
+- 🔁 **Recurring transactions** — weekly/monthly templates with upcoming-occurrence previews and optional local reminders.
+- ⚙️ **Settings** — appearance (light/dark/system), currency, month start day, notifications, and reset/clear-data controls.
 
 ---
 
@@ -23,7 +23,7 @@ A clean, offline-first **personal finance tracker** for iOS, built with SwiftUI,
 | Area | Choice |
 |---|---|
 | Language | Swift 6 (Swift 6 language mode, strict concurrency) |
-| Min. deployment | iOS 17.0 · Xcode 16+ |
+| Min. deployment | iOS 17.0 · Xcode 26 (Swift 6.2 toolchain) |
 | UI | SwiftUI |
 | State / observation | Observation framework (`@Observable`) |
 | Concurrency | `async/await`, `Task`, actors, `@MainActor` |
@@ -79,20 +79,28 @@ SpendWise follows a layered, unidirectional architecture with a strict separatio
 
 ```
 SpendWise/
-├── App/            App entry point + root TabView
-│   ├── SpendWiseApp.swift
-│   └── RootView.swift
+├── App/            App entry point + root TabView (SpendWiseApp, RootView)
 ├── Core/
-│   ├── Common/         AppError, Money, Date helpers
+│   ├── Common/         AppError, Money, Date helpers, MonthKey
 │   ├── DesignSystem/   Theme + reusable components
+│   ├── Networking/     FinanceService protocol, FakeFinanceService, DTOs
+│   ├── Persistence/    ModelContainer, @Model entities, StoreNotifier
+│   ├── Notifications/  RecurringReminderScheduler
 │   ├── Storage/        SettingsStore (UserDefaults-backed)
-│   └── Navigation/     Route enum + Router
+│   └── Navigation/     Route / SheetRoute enums + Router
+├── Domain/
+│   ├── Model/          Plain Sendable value types + enums
+│   ├── Repository/     Repository protocols
+│   └── UseCase/        Use cases (observation, CRUD, derivations)
+├── Data/
+│   ├── Mapper/         DTO ↔ entity ↔ domain mappers
+│   └── Repository/     SwiftData-backed repository implementations
 ├── DI/             AppEnvironment (composition root)
+├── Resources/      finance_seed.json (demo data)
 └── Feature/
-    ├── Dashboard/  Transactions/  Budgets/  Reports/  Settings/
+    ├── Dashboard/  Transactions/  AddTransaction/  TransactionDetail/
+    ├── Budgets/  Categories/  Accounts/  Reports/  Recurring/  Settings/
 ```
-
-Domain, Data, Networking, and Persistence layers are introduced in Phase 2.
 
 ---
 
@@ -122,20 +130,32 @@ xcodebuild -project SpendWise.xcodeproj -scheme SpendWise \
 
 ## Testing
 
-Tests use **Swift Testing** (`@Test`, `#expect`) with protocol-based fakes and an in-memory `ModelContainer`. Test suites are added alongside the features they cover, starting in Phase 2.
+Tests use **Swift Testing** (`@Test`, `#expect`) with protocol-based fakes and an in-memory `ModelContainer`. The suite (66 tests) covers money math, mappers, the SwiftData stores, seeding, dashboard/report derivations, transaction filtering/sorting, add/edit validation, budget/account derivation, deletion rules, recurrence math, and settings persistence. Run them with:
+
+```bash
+xcodebuild test -project SpendWise.xcodeproj -scheme SpendWise \
+  -destination 'platform=iOS Simulator,name=iPhone 17'
+```
+
+See [`docs/TESTING.md`](docs/TESTING.md) for the full strategy.
 
 ---
 
 ## Documentation
 
-- [`docs/PHASE_1_SUMMARY.md`](docs/PHASE_1_SUMMARY.md) — Foundation phase walkthrough.
-- [`docs/PHASE_2_SUMMARY.md`](docs/PHASE_2_SUMMARY.md) — Data models, SwiftData, and demo data.
-- [`docs/PHASE_3_SUMMARY.md`](docs/PHASE_3_SUMMARY.md) — Dashboard and Transactions.
-- [`docs/PHASE_4_SUMMARY.md`](docs/PHASE_4_SUMMARY.md) — Add / Edit / Delete transaction flow.
-- [`docs/PHASE_5_SUMMARY.md`](docs/PHASE_5_SUMMARY.md) — Budgets, Categories, and Accounts.
-- [`docs/PHASE_6_SUMMARY.md`](docs/PHASE_6_SUMMARY.md) — Reports, Recurring, and Settings.
+**Reference**
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — layers, data flow, and the key architectural decisions.
+- [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) — entities, relationships, and business rules.
+- [`docs/TESTING.md`](docs/TESTING.md) — testing strategy and coverage.
+- [`docs/ROADMAP.md`](docs/ROADMAP.md) — what's done and what could come next.
+- [`docs/SCREENSHOTS.md`](docs/SCREENSHOTS.md) — screenshot gallery.
 
-Additional docs (`ARCHITECTURE.md`, `DATA_MODEL.md`, `TESTING.md`, learning notes, and CI) are finalized in later phases.
+**Learning**
+- [`docs/LEARNING_NOTES.md`](docs/LEARNING_NOTES.md) — every iOS/Swift concept used, explained.
+- [`docs/INTERVIEW_NOTES.md`](docs/INTERVIEW_NOTES.md) — Q&A tailored to this app.
+- Phase walkthroughs: [1](docs/PHASE_1_SUMMARY.md) · [2](docs/PHASE_2_SUMMARY.md) · [3](docs/PHASE_3_SUMMARY.md) · [4](docs/PHASE_4_SUMMARY.md) · [5](docs/PHASE_5_SUMMARY.md) · [6](docs/PHASE_6_SUMMARY.md)
+
+**Contributing** — see [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), and [`SECURITY.md`](SECURITY.md).
 
 ---
 
@@ -149,10 +169,18 @@ Additional docs (`ARCHITECTURE.md`, `DATA_MODEL.md`, `TESTING.md`, learning note
 | 4 ✅ | Add / Edit / Delete transaction flow |
 | 5 ✅ | Budgets, Categories, Accounts |
 | 6 ✅ | Reports, Recurring, Settings |
-| 7 | Documentation & CI |
+| 7 ✅ | Documentation & CI |
+
+See [`docs/ROADMAP.md`](docs/ROADMAP.md) for potential future work.
+
+---
+
+## Continuous Integration
+
+GitHub Actions builds and tests the app on a macOS runner against an iOS Simulator on every push and pull request — see [`.github/workflows/ios-ci.yml`](.github/workflows/ios-ci.yml).
 
 ---
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE) (added with the full open-source file set in Phase 7).
+Released under the [MIT License](LICENSE). See also the [Changelog](CHANGELOG.md).
